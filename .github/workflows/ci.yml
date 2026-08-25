@@ -1,0 +1,122 @@
+name: Automation Suite CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options: [dev, staging, prod]
+
+env:
+  ENV: ${{ github.event.inputs.environment || 'staging' }}
+  CI: 'true'
+  # Real value comes from repo/org GitHub Secrets — never committed.
+  CREDENTIALS_MASTER_KEY: ${{ secrets.CREDENTIALS_MASTER_KEY }}
+
+jobs:
+  # --- Code quality gate -------------------------------------------------
+  quality:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  # --- Web + API: cross-browser x parallel sharding ----------------------
+  web-api-tests:
+    name: Web/API - ${{ matrix.project }} (shard ${{ matrix.shard }}/${{ strategy.job-total }})
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, api]
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - name: Run tests
+        run: >
+          npx playwright test --project=${{ matrix.project }}
+          --shard=${{ matrix.shard }}/3
+      - name: Upload Allure results (per shard)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.project }}-${{ matrix.shard }}
+          path: reports/allure-results
+          retention-days: 14
+      - name: Upload traces/videos (evidence, on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.project }}-${{ matrix.shard }}
+          path: |
+            reports/test-results
+            reports/playwright-report
+          retention-days: 14
+
+  # --- Mobile native: real device farm (BrowserStack App Automate) ------
+  # Local Appium+emulator works for dev; CI targets a device-farm service
+  # since spinning up real Android/iOS devices in GitHub-hosted runners is
+  # unreliable. Swap in Sauce Labs/AWS Device Farm the same way.
+  mobile-tests:
+    name: Mobile - ${{ matrix.platform }}
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [android, ios]
+    env:
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run test:mobile:${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-results-mobile-${{ matrix.platform }}
+          path: reports/allure-results
+          retention-days: 14
+
+  # --- Merge everything into one Allure report + publish ----------------
+  publish-report:
+    name: Publish merged Allure report
+    if: always()
+    needs: [web-api-tests, mobile-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: reports/allure-results
+          merge-multiple: true
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install -g allure-commandline
+      - run: allure generate reports/allure-results --clean -o reports/allure-report
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: reports/allure-report
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

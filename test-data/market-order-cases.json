@@ -1,0 +1,23 @@
+[
+  {
+    "id": "TC4",
+    "description": "ATO",
+    "exchange": "HOSE",
+    "orderType": "ATO",
+    "quantity": 100
+  },
+  {
+    "id": "TC5",
+    "description": "MTL",
+    "exchange": "HNX",
+    "orderType": "MTL",
+    "quantity": 100
+  },
+  {
+    "id": "TC6",
+    "description": "ATC",
+    "exchange": "HNX",
+    "orderType": "ATC",
+    "quantity": 100
+  }
+]

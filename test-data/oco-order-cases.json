@@ -1,0 +1,19 @@
+[
+  {
+    "id": "TC15",
+    "description": "OCO trong ngày",
+    "exchange": "HNX",
+    "loOffset": -0.5,
+    "activationOffset": 0.5,
+    "quantity": 100
+  },
+  {
+    "id": "TC16",
+    "description": "OCO nhiều ngày",
+    "exchange": "HNX",
+    "loOffset": -0.5,
+    "activationOffset": 0.5,
+    "quantity": 100,
+    "validity": "GTC"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "_comment": "Mã chứng khoán dùng để test đặt/sửa/hủy lệnh, theo từng sàn. HOSE=SHB đã verify có dữ liệu giá thật trong UAT này (2026-08-20). HNX/UPCOM còn là placeholder — chưa verify, kiểm tra qua ô gợi ý mã trong tab Giao dịch trước khi dùng.",
+  "HOSE": "SHB",
+  "HNX": "SHS",
+  "UPCOM": "BSR"
+}

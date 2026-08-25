@@ -1,0 +1,9 @@
+{
+  "entryPoints": ["src/core"],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "readme": "none",
+  "name": "Automation Framework — Core Utilities Reference"
+}

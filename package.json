@@ -1,0 +1,76 @@
+{
+  "name": "automation-framework",
+  "version": "1.0.0",
+  "description": "Unified Web + API (Playwright) and Mobile (Appium/WebdriverIO) automation framework",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "test:web": "playwright test --project=chromium --project=firefox --project=webkit -c playwright.config.ts src/web",
+    "test:api": "playwright test --project=api -c playwright.config.ts src/api",
+    "test:web:parallel": "playwright test -c playwright.config.ts src/web --workers=4",
+    "test:web:shard": "playwright test -c playwright.config.ts src/web --shard=$SHARD_INDEX/$SHARD_TOTAL",
+    "test:mobile:android": "cross-env NODE_OPTIONS=--import=tsx wdio run ./wdio.android.conf.js --autoCompileOpts.autoCompile=false",
+    "test:mobile:android:real-device": "cross-env NODE_OPTIONS=--import=tsx wdio run ./wdio.android.real-device.conf.js --autoCompileOpts.autoCompile=false",
+    "test:mobile:android:bsc-uat": "cross-env NODE_OPTIONS=--import=tsx wdio run ./wdio.android.bsc-uat.conf.js --autoCompileOpts.autoCompile=false",
+    "test:mobile:ios": "cross-env NODE_OPTIONS=--import=tsx wdio run ./wdio.ios.conf.js --autoCompileOpts.autoCompile=false",
+    "test:smoke": "cross-env ENV=staging playwright test --grep @smoke",
+    "report:allure:generate": "allure generate ./reports/allure-results --clean -o ./reports/allure-report",
+    "report:allure:open": "allure open ./reports/allure-report",
+    "secrets:encrypt": "tsx scripts/encrypt-secrets.ts",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky",
+    "docs:generate": "typedoc --out docs/api src"
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^19.2.2",
+    "@playwright/test": "^1.47.0",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "@wdio/allure-reporter": "^8.39.0",
+    "@wdio/appium-service": "^8.39.0",
+    "@wdio/cli": "^8.39.0",
+    "@wdio/local-runner": "^8.39.0",
+    "@wdio/mocha-framework": "^8.39.0",
+    "@wdio/spec-reporter": "^9.31.1",
+    "allure-commandline": "^2.29.0",
+    "allure-playwright": "^2.15.1",
+    "commitlint": "^19.3.0",
+    "cross-env": "^7.0.3",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-playwright": "^1.6.2",
+    "husky": "^9.1.1",
+    "lint-staged": "^15.2.7",
+    "prettier": "^3.3.2",
+    "tsx": "^4.16.2",
+    "typedoc": "^0.26.4",
+    "typescript": "^5.5.3"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "appium": "^2.11.0",
+    "appium-uiautomator2-driver": "^3.7.0",
+    "appium-xcuitest-driver": "^7.28.0",
+    "crypto-js": "^4.2.0",
+    "pino": "^9.2.0",
+    "pino-pretty": "^11.2.1",
+    "webdriverio": "^8.39.0",
+    "zod": "^3.23.8"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}

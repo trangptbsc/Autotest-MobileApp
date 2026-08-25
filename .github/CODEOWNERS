@@ -1,0 +1,5 @@
+# Require review from the QA automation team on framework-core changes.
+/src/core/            @qa-automation-leads
+/playwright.config.ts @qa-automation-leads
+/wdio.shared.conf.ts  @qa-automation-leads
+/.github/workflows/   @qa-automation-leads

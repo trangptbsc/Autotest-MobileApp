@@ -1,0 +1,21 @@
+[
+  {
+    "id": "TC2",
+    "description": "LO lô chẵn",
+    "exchange": "HOSE",
+    "quantity": 100
+  },
+  {
+    "id": "TC3",
+    "description": "LO lô lẻ",
+    "exchange": "HNX",
+    "quantity": 1
+  },
+  {
+    "id": "TC10",
+    "description": "LO-GTC",
+    "exchange": "HNX",
+    "quantity": 100,
+    "validity": "GTC"
+  }
+]

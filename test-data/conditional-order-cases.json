@@ -1,0 +1,34 @@
+[
+  {
+    "id": "TC11",
+    "description": "Stop limit trong ngày",
+    "kind": "Stop Limit",
+    "exchange": "HNX",
+    "activationOffset": 0.5,
+    "quantity": 100
+  },
+  {
+    "id": "TC12",
+    "description": "Stop limit nhiều ngày",
+    "kind": "Stop Limit",
+    "exchange": "HNX",
+    "activationOffset": 0.5,
+    "quantity": 100,
+    "validity": "GTC"
+  },
+  {
+    "id": "TC13",
+    "description": "Trailing Stop trong ngày",
+    "kind": "Trailing Stop",
+    "exchange": "HNX",
+    "quantity": 100
+  },
+  {
+    "id": "TC14",
+    "description": "Trailing Stop nhiều ngày",
+    "kind": "Trailing Stop",
+    "exchange": "HNX",
+    "quantity": 100,
+    "validity": "GTC"
+  }
+]

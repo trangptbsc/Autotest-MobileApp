@@ -1,0 +1,26 @@
+[
+  {
+    "description": "valid credentials",
+    "username": "standard_user",
+    "password": "SecretPass123",
+    "expected": "dashboard"
+  },
+  {
+    "description": "wrong password",
+    "username": "standard_user",
+    "password": "wrong",
+    "expected": "error:Invalid credentials"
+  },
+  {
+    "description": "empty username",
+    "username": "",
+    "password": "SecretPass123",
+    "expected": "error:Username is required"
+  },
+  {
+    "description": "locked-out user",
+    "username": "locked_out_user",
+    "password": "SecretPass123",
+    "expected": "error:Account locked"
+  }
+]

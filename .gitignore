@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Secrets — NEVER commit real values (config/credentials.enc.json IS committed
+# on purpose; it's ciphertext, safe to version-control).
+.env
+secrets.plain.json
+*.plain.json
+
+# Build output
+dist/
+docs/api/
+
+# Test artifacts (regenerated every run — evidence is uploaded as CI
+# artifacts, not committed)
+reports/
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+
+# Mobile build binaries
+builds/*.apk
+builds/*.app
+builds/*.ipa
+
+# Editor/OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

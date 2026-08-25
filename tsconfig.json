@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "sourceMap": true,
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": ["src/core/*"],
+      "@web/*": ["src/web/*"],
+      "@api/*": ["src/api/*"],
+      "@mobile/*": ["src/mobile/*"],
+      "@config/*": ["config/*"]
+    }
+  },
+  "include": ["src", "config", "scripts", "*.config.ts", "wdio.*.conf.ts"],
+  "exclude": ["node_modules", "dist", "reports"]
+}
